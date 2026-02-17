@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Disha Das — Portfolio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #0e0e11;
+            --card: #15151b;
+            --accent: #7b1e2b;
+            --soft: #b44a5a;
+            --text: #f4f4f4;
+            --muted: #a1a1aa;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Inter", sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(14,14,17,0.85);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        nav a {
+            color: var(--text);
+            text-decoration: none;
+            margin-left: 2rem;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--soft);
+        }
+
+        section {
+            padding: 7rem 10%;
+            min-height: 100vh;
+        }
+
+        h2 {
+            margin-bottom: 2rem;
+            font-size: 2.4rem;
+            letter-spacing: -0.03em;
+        }
+
+        /* HERO */
+        .hero {
+            display: grid;
+            place-items: center;
+            text-align: center;
+            background: radial-gradient(circle at top, #1b0c10, #0e0e11 65%);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            letter-spacing: -0.03em;
+        }
+
+        .hero span {
+            color: var(--soft);
+        }
+
+        .hero p {
+            max-width: 600px;
+            margin: 1.5rem auto;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 2rem;
+            padding: 0.8rem 1.7rem;
+            border-radius: 12px;
+            background: var(--accent);
+            color: white;
+            text-decoration: none;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            background: var(--soft);
+            transform: translateY(-3px);
+        }
+
+        /* ABOUT */
+        .about {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about img {
+            width: 100%;
+            border-radius: 20px;
+            background: var(--card);
+        }
+
+        .card {
+            background: var(--card);
+            padding: 2rem;
+            border-radius: 20px;
+        }
+
+        .card p {
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        /* PROJECTS */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .project {
+            background: var(--card);
+            border-radius: 20px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: 0.4s;
+        }
+
+        .project:hover {
+            transform: translateY(-8px);
+        }
+
+        .project img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .project-content {
+            padding: 1.5rem;
+        }
+
+        .project-content h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        .project-content p {
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        /* TIMELINE */
+        .timeline {
+            border-left: 2px solid var(--accent);
+            padding-left: 2rem;
+            margin-left: 1rem;
+        }
+
+        .entry {
+            margin-bottom: 2.5rem;
+            position: relative;
+        }
+
+        .entry::before {
+            content: "";
+            position: absolute;
+            left: -2.45rem;
+            top: 0.4rem;
+            width: 12px;
+            height: 12px;
+            background: var(--soft);
+            border-radius: 50%;
+        }
+
+        /* PROJECT PAGE VIEW */
+        #projectPage {
+            display: none;
+            padding: 8rem 10% 4rem;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .project-details-container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .project-details-container img {
+            width: 100%;
+            max-height: 500px;
+            object-fit: cover;
+            border-radius: 22px;
+            margin-bottom: 2rem;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 2rem;
+            cursor: pointer;
+            color: var(--soft);
+            font-weight: 600;
+        }
+
+        /* CONTACT LINKS */
+        .contact-links a {
+            color: var(--soft);
+            text-decoration: none;
+            display: block;
+            margin: 10px 0;
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 3rem;
+            color: var(--muted);
+            border-top: 1px solid #1f1f27;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            .about { grid-template-columns: 1fr; }
+            nav { padding: 1rem 1.5rem; }
+            .hero h1 { font-size: 2.5rem; }
+            nav a { margin-left: 1rem; font-size: 0.9rem; }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">Disha Das.</div>
+    <div id="navLinks">
+        <a href="#home" onclick="closeProject()">Home</a>
+        <a href="#about" onclick="closeProject()">About</a>
+        <a href="#projects" onclick="closeProject()">Portfolio</a>
+        <a href="#education" onclick="closeProject()">Education</a>
+        <a href="#contact" onclick="closeProject()">Contact</a>
+    </div>
+</nav>
+
+<!-- MAIN SITE CONTAINER -->
+<div id="mainSite">
+    <section class="hero" id="home">
+        <div>
+            <h1>Hi, I’m <span>Disha Das</span></h1>
+            <p>Creative developer building modern, aesthetic, and interactive web experiences.</p>
+            <a href="#projects" class="btn">View Portfolio</a>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2>About Me</h2>
+        <div class="about">
+            <!-- Added placeholder image logic -->
+            <img src="./pfintro.jpg" alt="Disha Das Portrait">
+            <div class="card">
+                <p>I’m a student and creator passionate about design, technology, and innovation. I focus on clean aesthetics and user-centric layouts.</p>
+                <p><strong>Skills:</strong> HTML, CSS, JavaScript, Adobe Illustrator, Photoshop, InDesign</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2>Portfolio</h2>
+        <div class="projects-grid">
+            <div class="project" onclick="openProject(1)">
+                <img src="./NGO.jpg" alt="Project 1">
+                <div class="project-content">
+                    <h3>INTERNSHIP AT XYZ</h3>
+                    <p>Print & NGO Design</p>
+                </div>
+            </div>
+
+            <div class="project" onclick="openProject(2)">
+                <img src="./typo.jpg" alt="Project 2">
+                <div class="project-content">
+                    <h3>Exploring Typography</h3>
+                    <p>Booklet & Layout Design</p>
+                </div>
+            </div>
+
+            <div class="project" onclick="openProject(3)">
+                <img src="./personal.jpg" alt="Project 3">
+                <div class="project-content">
+                    <h3>Personal Portfolio</h3>
+                    <p>Web Development</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="education">
+        <h2>Education</h2>
+        <div class="timeline">
+            <div class="entry">
+                <h3>B.Des (Communication Design)</h3>
+                <p>UID — Class of 2028</p>
+            </div>
+            <div class="entry">
+                <h3>High School</h3>
+                <p>DPSE — Graduated 2024</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>Contact</h2>
+        <div class="card contact-links">
+            <p>Feel free to reach out for collaborations or just a friendly hello!</p>
+            <a href="mailto:dishakdas@gmail.com">Email: dishakdas@gmail.com</a>
+            <a href="https://github.com/dproacc" target="_blank">GitHub: github.com/dproacc</a>
+            <a href="https://www.linkedin.com/in/disha-das-180a40360/" target="_blank">LinkedIn: linkedin.com/in/dishadas</a>
+        </div>
+    </section>
+</div>
+
+<!-- PROJECT DETAIL PAGE -->
+<div id="projectPage">
+    <div class="project-details-container">
+        <div class="back-btn" onclick="closeProject()">← Back to Portfolio</div>
+        <img id="pImg" src="" alt="Project Image">
+        <h1 id="pTitle" style="font-size: 3rem; margin-bottom: 1rem;"></h1>
+        <p id="pDesc" style="font-size: 1.2rem; color: var(--muted); margin-bottom: 2rem;"></p>
+        
+        <div class="card">
+            <h3>Technologies Used</h3>
+            <p id="pTech" style="margin-top: 0.5rem;"></p>
+        </div>
+        
+        <div style="text-align: center;">
+            <a id="pLink" class="btn" target="_blank">View Live Project</a>
+        </div>
+    </div>
+</div>
+
+<footer>
+    © 2026 Disha Das — Portfolio
+</footer>
+
+<script>
+    const projects = {
+        1: {
+            title: "INTERNSHIP AT XYZ",
+            desc: "Worked as a design intern for a major NGO. I was responsible for pamphlet designing focusing on providing healthcare services for disabled children.",
+            img: "./NGO.jpg",
+            tech: "Adobe Illustrator, Photoshop, InDesign",
+            link: "#"
+        },
+        2: {
+            title: "Exploring Typography",
+            desc: "A comprehensive booklet design project. This exploration dives deep into font pairing, hierarchy, and grid-based layout design principles.",
+            img: "./typography.jpg",
+            tech: "Adobe Illustrator, Typography Design",
+            link: "#"
+        },
+        3: {
+            title: "Personal Portfolio",
+            desc: "A modern minimal portfolio focused on interaction and motion. Designed to showcase my work in a clean, professional dark-mode environment.",
+            img: "./personal pf.jpg",
+            tech: "HTML, CSS, JavaScript, Responsive Design",
+            link: "#"
+        }
+    };
+
+    function openProject(id) {
+        const p = projects[id];
+        
+        // Hide Main Site, Show Project Page
+        document.getElementById("mainSite").style.display = "none";
+        document.getElementById("projectPage").style.display = "block";
+
+        // Correct way to set elements using getElementById
+        document.getElementById("pImg").src = p.img;
+        document.getElementById("pTitle").textContent = p.title;
+        document.getElementById("pDesc").textContent = p.desc;
+        document.getElementById("pTech").textContent = p.tech;
+        document.getElementById("pLink").href = p.link;
+
+        // Reset scroll to top
+        window.scrollTo(0, 0);
+    }
+
+    function closeProject() {
+        // Show Main Site, Hide Project Page
+        document.getElementById("mainSite").style.display = "block";
+        document.getElementById("projectPage").style.display = "none";
+        
+        // Note: Clicking nav links also triggers this to ensure the site is visible
+    }
+</script>
+
+</body>
+</html>
